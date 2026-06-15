@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1. Relational Database for Courses, COs, Question Bank
+  postgres:
+    image: postgres:15-alpine
+    container_name: exam_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: exam_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # 2. Vector Database for RAG (Syllabus Chunks & Past Papers)
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: exam_qdrant
+    ports:
+      - "6333:6333" # REST API
+      - "6334:6334" # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # 3. Local LLM & Embedding Server
+  ollama:
+    image: ollama/ollama:latest
+    container_name: exam_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      
+      - C:\Users\elsas\.ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  # ollama_data:
