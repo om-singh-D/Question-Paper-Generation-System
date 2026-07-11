@@ -33,11 +33,9 @@ services:
     ports:
       - "11434:11434"
     volumes:
-      
-      - C:\Users\elsas\.ollama:/root/.ollama
+      - "C:/Users/elsas/.ollama:/root/.ollama"
     restart: unless-stopped
 
 volumes:
   postgres_data:
-  qdrant_data:
-  # ollama_data:
+  qdrant_data: # ollama_data:

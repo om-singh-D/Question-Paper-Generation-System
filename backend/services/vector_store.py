@@ -1,3 +1,8 @@
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.stdout.reconfigure(encoding='utf-8')
+
 import requests
 import uuid
 from qdrant_client import QdrantClient
@@ -26,9 +31,9 @@ def init_qdrant_collections():
                 collection_name=collection,
                 vectors_config=VectorParams(size=1024, distance=Distance.COSINE),
             )
-            print(f"Created Qdrant collection: {collection}")
+            print(f"✅ Created Qdrant collection: {collection}")
         else:
-            print(f"Collection '{collection}' already exists.")
+            print(f"⚡ Collection '{collection}' already exists.")
 
 def get_embedding(text: str) -> list[float]:
     """Calls local Ollama to generate embeddings using BGE-M3."""
@@ -40,7 +45,7 @@ def get_embedding(text: str) -> list[float]:
     if response.status_code == 200:
         return response.json().get("embedding", [])
     else:
-        print(f"Failed to get embedding: {response.text}")
+        print(f"❌ Failed to get embedding: {response.text}")
         return []
 
 def embed_and_store_syllabus():
@@ -82,14 +87,14 @@ def embed_and_store_syllabus():
                 )
 
         if points:
-            print(f"Upserting {len(points)} chunks into Qdrant...")
+            print(f"💾 Upserting {len(points)} chunks into Qdrant...")
             qdrant.upsert(
                 collection_name="syllabus_chunks",
                 points=points
             )
-            print("Syllabus embedding complete!")
+            print("✅ Syllabus embedding complete!")
         else:
-            print("No topics found to embed.")
+            print("⚠️ No topics found to embed.")
 
     finally:
         db.close()
@@ -97,4 +102,4 @@ def embed_and_store_syllabus():
 if __name__ == "__main__":
     init_qdrant_collections()
     # Uncomment the line below to run the embedding pipeline after you have data in Postgres
-    # embed_and_store_syllabus()
+    embed_and_store_syllabus()
