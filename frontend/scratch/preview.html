@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paper Preview - Academic Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#77859a",
+                        "surface-dim": "#d8dadc",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#ffdbca",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed": "#0d1c2e",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#7c839b",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#0d1c2e",
+                        "secondary-fixed-dim": "#ffb68e",
+                        "secondary-container": "#fd8a42",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#682c00",
+                        "outline": "#76777d",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#763300",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "on-surface-variant": "#45464d",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#131b2e",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed": "#d5e3fc",
+                        "on-secondary-fixed": "#331200",
+                        "secondary": "#9b4500",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "stack-lg": "32px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "caption": ["Geist"],
+                        "doc-preview-lg": ["\"Source Serif 4\""],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "doc-preview-md": ["\"Source Serif 4\""],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "doc-preview-lg": ["20px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "doc-preview-md": ["17px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        "level-2": "0px 4px 12px rgba(15, 23, 42, 0.05)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Hide scrollbar for cleaner UI but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="h-full font-body-md text-on-surface bg-background antialiased flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-dim font-label-md text-label-md docked left-0 h-full w-64 border-r border-outline-variant dark:border-outline flat no shadows fixed top-0 flex flex-col p-stack-md z-40 hidden md:flex">
+<div class="mb-stack-lg flex items-center gap-3 px-2">
+<div class="h-10 w-10 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined fill">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-on-surface uppercase tracking-tight text-sm font-bold">Academic Portal</h1>
+<p class="font-caption text-caption text-on-surface-variant">Faculty Assessment</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary rounded font-label-md text-label-md py-2.5 mb-stack-lg hover:opacity-90 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Assessment
+        </button>
+<ul class="flex-1 space-y-unit flex flex-col">
+<!-- Dashboard -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<!-- Document Hub -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">folder_open</span>
+<span>Document Hub</span>
+</a>
+</li>
+<!-- Question Bank -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">quiz</span>
+<span>Question Bank</span>
+</a>
+</li>
+<!-- Generation Lab (Active) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-primary dark:text-on-primary-fixed font-bold border-r-4 border-secondary bg-surface-container-low dark:bg-surface-container-highest transition-colors group opacity-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined fill">science</span>
+<span>Generation Lab</span>
+</a>
+</li>
+<!-- Reports -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">analytics</span>
+<span>Reports</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<button class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary transition-colors w-full">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-64 min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-bright dark:bg-surface-dim docked top-0 full-width border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full h-16 px-margin-desktop z-30 sticky">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<button class="text-on-surface-variant p-2 -ml-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="hover:text-primary cursor-pointer transition-colors">Physics Department</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Fall 2024</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4 mr-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    Run Pipeline
+                </button>
+<div class="w-8 h-8 rounded bg-surface-container-high overflow-hidden border border-outline-variant ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot portrait of an academic professor in modern studio lighting, facing forward with a neutral pleasant expression. Corporate scholarly aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAewLiAT7tEpnGBrIL1vrD2to5CJ8Zlj3lqCtQax3jjRwVgTgQC4WCImNR9zYju-5KNsOz5Peq1XCEMrnHrrZYWFfhdvXigwR06dh5PRFfP4uTxnpKantvSENweG4WEl3TSh1Y9xHfXkXzuYV3YTq-Zuv4NGe42TVY13av2JJ06M4TCvtIxukISVddYaHf5A6MrvfTGI3smMKIxR9VH127itoOw_dRMfPAdolPnZr3UzXCTlXhA6kbv-tO4ZHwZM6-0N3uiMmfJp30"/>
+</div>
+</div>
+</header>
+<!-- Editor Toolbar -->
+<div class="bg-surface border-b border-outline-variant h-14 px-margin-desktop flex items-center justify-between sticky top-16 z-20">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-[18px]">Final_Exam_PHYS101_v3.pdf</h2>
+<span class="px-2 py-1 bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Draft</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    Version History
+                </button>
+<button class="flex items-center gap-2 px-3 py-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                    Regenerate Section
+                </button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 px-4 py-1.5 border border-primary text-primary rounded hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export PDF
+                </button>
+</div>
+</div>
+<!-- Workspace Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Document Canvas Area -->
+<div class="flex-1 bg-surface-container-low overflow-y-auto no-scrollbar relative p-8 flex justify-center">
+<!-- Paper Sheet (A4 Proportion) -->
+<div class="bg-surface-lowest w-full max-w-[800px] min-h-[1131px] bg-white border border-outline-variant shadow-level-2 p-[48px] my-4 relative">
+<!-- Document Header -->
+<div class="border-b-2 border-primary pb-4 mb-8 text-center">
+<h1 class="font-headline-lg text-headline-lg uppercase tracking-wider mb-2">Department of Physics</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Midterm Examination - Fall 2024</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Course: PHYS 101 - Classical Mechanics</p>
+</div>
+<!-- Instructions -->
+<div class="mb-8 font-doc-preview-md text-doc-preview-md text-on-surface-variant italic border p-4 border-outline-variant bg-surface">
+<p>Instructions: Attempt all questions. Show all working clearly. Programmable calculators are not permitted. Total time: 120 minutes.</p>
+</div>
+<!-- Question 1 -->
+<div class="mb-10 relative group">
+<!-- Accent bar indicating active/focus state -->
+<div class="absolute -left-[48px] top-0 bottom-0 w-[4px] bg-secondary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex gap-4 font-doc-preview-lg text-doc-preview-lg">
+<span class="font-bold">1.</span>
+<div class="flex-1">
+<p class="mb-4">A projectile is launched from the edge of a cliff of height <span class="italic">h</span> with an initial velocity <span class="italic">v₀</span> at an angle <span class="italic">θ</span> above the horizontal. Air resistance is negligible.</p>
+<div class="pl-4 space-y-4 font-doc-preview-md text-doc-preview-md">
+<div class="flex gap-4">
+<span>(a)</span>
+<p>Derive an expression for the time <span class="italic">t</span> it takes for the projectile to reach the ground in terms of <span class="italic">h, v₀, θ</span>, and <span class="italic">g</span>. <span class="float-right text-on-surface-variant text-sm">[5 marks]</span></p>
+</div>
+<div class="flex gap-4">
+<span>(b)</span>
+<p>If <span class="italic">h</span> = 50 m, <span class="italic">v₀</span> = 20 m/s, and <span class="italic">θ</span> = 30°, calculate the horizontal distance traveled by the projectile before striking the ground. <span class="float-right text-on-surface-variant text-sm">[5 marks]</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="mb-10 relative group">
+<div class="absolute -left-[48px] top-0 bottom-0 w-[4px] bg-secondary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex gap-4 font-doc-preview-lg text-doc-preview-lg">
+<span class="font-bold">2.</span>
+<div class="flex-1">
+<p class="mb-4">Consider a solid cylinder of mass <span class="italic">M</span> and radius <span class="italic">R</span> rolling without slipping down an inclined plane of angle <span class="italic">α</span>.</p>
+<div class="pl-4 space-y-4 font-doc-preview-md text-doc-preview-md">
+<div class="flex gap-4">
+<span>(a)</span>
+<p>Using energy methods, find the velocity of the center of mass of the cylinder after it has descended a vertical distance <span class="italic">H</span>. <span class="float-right text-on-surface-variant text-sm">[8 marks]</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Metadata & Review (Fixed 4-column equivalent width approx 320px) -->
+<div class="w-80 bg-surface border-l border-outline-variant flex flex-col overflow-y-auto no-scrollbar">
+<!-- Section Tabs -->
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-3 font-label-md text-label-md font-bold text-primary border-b-2 border-primary text-center">Quality Review</button>
+<button class="flex-1 py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors text-center">CO Mapping</button>
+</div>
+<!-- Sidebar Content -->
+<div class="p-6 flex-1 flex flex-col gap-6">
+<!-- AI Insight Card -->
+<div class="border border-outline-variant rounded-lg p-4 bg-surface-lowest">
+<div class="flex items-start gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">lightbulb</span>
+<h3 class="font-label-md text-label-md font-bold">Difficulty Analysis</h3>
+</div>
+<p class="font-caption text-caption text-on-surface-variant leading-relaxed">
+                            The current exam composition skews slightly higher in difficulty compared to historical averages for PHYS 101. Question 2(a) requires multi-step synthesis.
+                        </p>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-surface-container-high rounded-full font-caption text-[10px] uppercase tracking-wide">Cognitive Load: High</span>
+</div>
+</div>
+<!-- Item Review List -->
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">Item Feedback</h4>
+<div class="space-y-4">
+<!-- Feedback Item 1 -->
+<div class="border-l-2 border-error pl-3 cursor-pointer hover:bg-surface-container-low transition-colors p-2 -ml-2 rounded-r">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md font-bold">Q1. Projectile Motion</span>
+<span class="material-symbols-outlined text-error text-[16px]">warning</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">The wording in part (a) is ambiguous regarding initial coordinate origin. Consider specifying "relative to the base of the cliff".</p>
+</div>
+<!-- Feedback Item 2 -->
+<div class="border-l-2 border-primary pl-3 cursor-pointer hover:bg-surface-container-low transition-colors p-2 -ml-2 rounded-r">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md font-bold">Q2. Rolling Cylinder</span>
+<span class="material-symbols-outlined text-outline text-[16px]">check_circle</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Well aligned with Learning Objective 4.2. Clear and concise phrasing.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer Action -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-low">
+<button class="w-full bg-primary text-on-primary rounded py-2 font-label-md text-label-md hover:opacity-90 transition-opacity">
+                        Approve Document
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

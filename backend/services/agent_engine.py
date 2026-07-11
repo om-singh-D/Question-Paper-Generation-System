@@ -37,11 +37,18 @@ def call_qwen(prompt: str, format=None) -> str:
         print(f"Error calling Ollama: {response.status_code} - {response.text}")
         return ""
 
-# --- AGENT 1: Retrieval (Placeholder for Qdrant fetch) ---
+# --- AGENT 1: Retrieval ---
 def retrieval_agent(state: QuestionState) -> QuestionState:
     print(f"🔎 Agent 1: Retrieving context for {state['unit']} - {state['topic']}...")
-    # In production, query Qdrant here using BGE-M3
-    state["context"] = f"Relevant syllabus text about {state['topic']} goes here."
+    
+    from .vector_store import search_chunks
+    query = f"{state['topic']} {state['target_bloom']}"
+    context = search_chunks(query, limit=3)
+    
+    if not context:
+        context = f"Relevant syllabus text about {state['topic']} goes here." # fallback
+        
+    state["context"] = context
     return state
 
 # --- AGENT 2: Generation ---

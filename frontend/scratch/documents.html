@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Hub - Academic Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Source+Serif+4:opsz,wght@8..60,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#000000",
+                      "on-tertiary-container": "#77859a",
+                      "surface-dim": "#d8dadc",
+                      "tertiary": "#000000",
+                      "secondary-fixed": "#ffdbca",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "on-background": "#191c1e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "background": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#3a485b",
+                      "on-tertiary-fixed": "#0d1c2e",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-container": "#7c839b",
+                      "inverse-primary": "#bec6e0",
+                      "primary-fixed": "#dae2fd",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#0d1c2e",
+                      "secondary-fixed-dim": "#ffb68e",
+                      "secondary-container": "#fd8a42",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#682c00",
+                      "outline": "#76777d",
+                      "surface-container": "#eceef0",
+                      "surface-bright": "#f7f9fb",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#763300",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-tint": "#565e74",
+                      "on-surface-variant": "#45464d",
+                      "inverse-surface": "#2d3133",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#131b2e",
+                      "surface": "#f7f9fb",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-fixed": "#d5e3fc",
+                      "on-secondary-fixed": "#331200",
+                      "secondary": "#9b4500",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed-dim": "#b9c7df"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "stack-lg": "32px",
+                      "unit": "4px",
+                      "stack-md": "16px",
+                      "gutter": "24px",
+                      "margin-desktop": "48px",
+                      "stack-sm": "8px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "caption": [
+                              "Geist"
+                      ],
+                      "doc-preview-lg": [
+                              "\"Source Serif 4\""
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "label-md": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "doc-preview-md": [
+                              "\"Source Serif 4\""
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "doc-preview-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.7",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "doc-preview-md": [
+                              "17px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+        /* Custom scrollbar for better integration with Modern Academic style */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f9fb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+        
+        .dropzone-dash {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='4' ry='4' stroke='%23CBD5E1' stroke-width='2' stroke-dasharray='8%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 4px;
+        }
+        
+        .dropzone-dash:hover {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='4' ry='4' stroke='%23000000' stroke-width='2' stroke-dasharray='8%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex flex-col md:flex-row min-h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col bg-surface docked left-0 h-full w-64 border-r border-outline-variant fixed left-0 top-0 p-stack-md z-40">
+<div class="mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary uppercase tracking-tight leading-tight">Academic Portal</h1>
+<p class="font-caption text-caption text-on-surface-variant">Faculty Assessment</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-2 px-4 rounded w-full flex items-center justify-center gap-2 mb-stack-lg hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Assessment
+        </button>
+<ul class="flex flex-col gap-unit flex-grow">
+<li>
+<a class="flex items-center gap-3 p-2 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded text-primary font-bold border-r-4 border-secondary bg-surface-container-low opacity-90 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                    Document Hub
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">quiz</span>
+                    Question Bank
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">science</span>
+                    Generation Lab
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Reports
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A highly detailed professional headshot of an academic dean in a well-lit modern office setting. The mood is authoritative yet approachable. Subtle warm natural light illuminates a meticulously arranged bookshelf in the blurred background. High fidelity portrait photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDgcERb6gEzK5BGBYVLyXakAIHAgVnFULsDYvGu5DvAcNbJ4mml-WJz9Hwt5UQhMa95un3P0FYwQn6UTR3CXAoqZI71swJbO0rmiU6jYwfkTYEVGW64Ppw44Xp_rXBuwDjeu29f1jAkQWQeD26fK3mVMVRhI1date0DVxvBc6WhWFL5wDHoMvknjpK02KEtd26UUCODY3LqBacWgEm4Tp-ac8tAdrsEdZiSETHjC8-wULybNzr4LaeuJ2N35ygS0a5WoTPDJgWr7Q"/>
+<div>
+<p class="font-label-md text-label-md text-on-background">Dr. E. Harding</p>
+<p class="font-caption text-caption text-on-surface-variant">Admin</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="hidden md:flex justify-between items-center w-full h-16 px-margin-desktop bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Physics Department &gt; Fall 2024</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-1.5 px-4 rounded border border-primary hover:bg-surface-tint transition-colors ml-stack-sm">
+                    Run Pipeline
+                </button>
+</div>
+</header>
+<!-- Mobile Header (Fallback for when TopNavBar is hidden on mobile based on logic) -->
+<header class="md:hidden flex items-center justify-between p-margin-mobile bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">folder_open</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Document Hub</h1>
+</div>
+<button class="text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full overflow-y-auto">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2 hidden md:block">Upload Pipeline</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Securely ingest course materials to build your semantic assessment base. Supported formats: PDF, DOCX, TXT.</p>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg">
+<!-- Left Column: Upload & Active Pipeline -->
+<div class="lg:col-span-7 flex flex-col gap-stack-md">
+<!-- Drop Zone -->
+<div class="bg-surface-lowest border border-outline-variant rounded p-1">
+<div class="dropzone-dash p-stack-lg flex flex-col items-center justify-center min-h-[240px] text-center cursor-pointer transition-colors bg-surface-lowest hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4" style="font-variation-settings: 'wght' 200;">cloud_upload</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Drag &amp; Drop Files</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">or click to browse from local storage</p>
+<button class="bg-surface-lowest text-primary font-label-md text-label-md py-2 px-4 rounded border border-outline-variant hover:border-primary transition-colors">
+                                Select Files
+                            </button>
+</div>
+</div>
+<!-- Active Pipeline List -->
+<div class="bg-surface-lowest border border-outline-variant rounded p-stack-md">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Active Ingestion</h3>
+<span class="font-caption text-caption bg-surface-container-low px-2 py-1 rounded text-on-surface-variant">3 Files Processing</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Pipeline Item 1 -->
+<div class="relative pl-6 pb-4 border-l border-outline-variant ml-2 last:border-0 last:pb-0">
+<div class="absolute w-3 h-3 bg-secondary rounded-full -left-[6.5px] top-1 border-2 border-surface-lowest"></div>
+<div class="bg-surface-container-low rounded p-3 flex justify-between items-start border border-outline-variant">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<div>
+<p class="font-label-md text-label-md text-primary">PHYS101_Syllabus_F24.pdf</p>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Extracting Learning Objectives...</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-secondary">65%</span>
+</div>
+<!-- Subtle Progress Bar -->
+<div class="h-1 w-full bg-outline-variant mt-2 rounded overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+</div>
+<!-- Pipeline Item 2 -->
+<div class="relative pl-6 pb-4 border-l border-outline-variant ml-2 last:border-0 last:pb-0">
+<div class="absolute w-3 h-3 bg-primary rounded-full -left-[6.5px] top-1 border-2 border-surface-lowest"></div>
+<div class="bg-surface-container-low rounded p-3 flex justify-between items-start border border-outline-variant">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">table_chart</span>
+<div>
+<p class="font-label-md text-label-md text-primary">Course_Outcomes_Matrix.xlsx</p>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Validating structural schema...</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-primary">82%</span>
+</div>
+<div class="h-1 w-full bg-outline-variant mt-2 rounded overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+<!-- Pipeline Item 3 (Completed) -->
+<div class="relative pl-6 pb-0 border-l border-outline-variant ml-2 last:border-0 last:pb-0">
+<div class="absolute w-3 h-3 bg-outline-variant rounded-full -left-[6.5px] top-1 border-2 border-surface-lowest"></div>
+<div class="bg-surface-lowest opacity-70 rounded p-3 flex justify-between items-center border border-outline-variant">
+<div class="flex gap-3 items-center">
+<span class="material-symbols-outlined text-on-surface-variant">task</span>
+<p class="font-label-md text-label-md text-on-surface-variant line-through">Midterm_Archive_2020-2023.zip</p>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Context/Metadata -->
+<div class="lg:col-span-5 flex flex-col gap-stack-md">
+<!-- Document Preview Card (Bento Style) -->
+<div class="bg-surface-lowest border border-outline-variant rounded p-stack-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Latest Ingestion Preview</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<!-- Simulated Doc Preview -->
+<div class="flex-1 bg-surface border border-outline-variant rounded p-6 flex flex-col relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface pointer-events-none z-10"></div>
+<div class="font-doc-preview-md text-doc-preview-md text-primary mb-4 leading-relaxed opacity-80">
+<strong>Course Description:</strong><br/>
+                                 This course provides a rigorous introduction to classical mechanics and thermodynamics. Emphasis is placed on problem-solving techniques and the fundamental principles underlying physical phenomena. 
+                                 <br/><br/>
+<strong>Learning Objectives (CO1-CO4):</strong>
+<ul class="list-disc pl-5 mt-2 space-y-1">
+<li>Apply Newton's laws to complex kinematic systems.</li>
+<li>Analyze thermodynamic cycles and compute efficiency.</li>
+</ul>
+</div>
+<div class="absolute bottom-4 left-0 w-full flex justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-primary text-on-primary font-caption text-caption py-1 px-3 rounded shadow-md">View Full Extracted Text</span>
+</div>
+</div>
+<div class="mt-stack-sm flex gap-2 flex-wrap">
+<span class="font-caption text-caption bg-[#F1F5F9] border border-outline-variant px-2 py-1 rounded text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">label</span>
+                                Classical Mechanics
+                            </span>
+<span class="font-caption text-caption bg-[#F1F5F9] border border-outline-variant px-2 py-1 rounded text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+                                Core Logic
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Grid: Question Bank Sneak Peek -->
+<div class="bg-surface-lowest border border-outline-variant rounded">
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center bg-surface-bright rounded-t">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">database</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Generated Entities Sandbox</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                         View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest">
+<th class="p-3 font-label-md text-label-md text-on-surface-variant w-12 text-center">ID</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant">Extracted Concept</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant">Source File</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant w-24">Taxonomy</th>
+<th class="p-3 font-label-md text-label-md text-on-surface-variant w-20">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-container-low transition-colors">
+<td class="p-3 text-center text-on-surface-variant font-caption text-caption">001</td>
+<td class="p-3 text-primary">Calculate torque in non-equilibrium statics</td>
+<td class="p-3 text-on-surface-variant text-sm">PHYS101_Syllabus_F24.pdf</td>
+<td class="p-3">
+<span class="font-caption text-caption bg-surface-dim px-2 py-0.5 rounded text-on-background">Apply</span>
+</td>
+<td class="p-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover:bg-surface-container-low transition-colors">
+<td class="p-3 text-center text-on-surface-variant font-caption text-caption">002</td>
+<td class="p-3 text-primary">Define the First Law of Thermodynamics</td>
+<td class="p-3 text-on-surface-variant text-sm">PHYS101_Syllabus_F24.pdf</td>
+<td class="p-3">
+<span class="font-caption text-caption bg-surface-container-high px-2 py-0.5 rounded text-on-background">Remember</span>
+</td>
+<td class="p-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-3 text-center text-on-surface-variant font-caption text-caption">003</td>
+<td class="p-3 text-primary">Evaluate entropy changes in irreversible processes</td>
+<td class="p-3 text-on-surface-variant text-sm">Course_Outcomes_Matrix.xlsx</td>
+<td class="p-3">
+<span class="font-caption text-caption bg-surface-dim px-2 py-0.5 rounded text-on-background">Evaluate</span>
+</td>
+<td class="p-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

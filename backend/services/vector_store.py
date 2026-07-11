@@ -1,15 +1,17 @@
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.stdout.reconfigure(encoding='utf-8')
-
 import requests
 import uuid
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from sqlalchemy.orm import Session
-from database import SessionLocal
-import models
+
+# Try importing database/models for local running vs module importing
+try:
+    from database import SessionLocal
+    import models
+except ImportError:
+    pass
 
 # Configuration
 OLLAMA_URL = "http://localhost:11434/api/embeddings"
@@ -48,58 +50,67 @@ def get_embedding(text: str) -> list[float]:
         print(f"❌ Failed to get embedding: {response.text}")
         return []
 
-def embed_and_store_syllabus():
-    """Fetches topics from Postgres, embeds them, and stores in Qdrant."""
-    print("🔍 Fetching syllabus data from PostgreSQL...")
-    db = SessionLocal()
-    
-    try:
-        # Fetch all topics with their parent unit and course
-        topics = db.query(models.Topic).all()
-        points = []
+def upsert_chunks(chunks: list[dict], collection_name: str = "syllabus_chunks"):
+    """
+    Takes a list of chunk dictionaries, generates embeddings, and upserts to Qdrant.
+    Expected chunk format: {"text": "...", "metadata": {...}}
+    """
+    points = []
+    for i, chunk in enumerate(chunks):
+        text = chunk.get("text", "")
+        if not text.strip():
+            continue
+            
+        vector = get_embedding(text)
+        if vector:
+            point_id = str(uuid.uuid4())
+            payload = chunk.get("metadata", {})
+            payload["content"] = text  # Always store the raw content
 
-        for topic in topics:
-            unit = topic.unit
-            course = unit.course
-            
-            # Create a rich text representation for the embedding
-            chunk_text = f"Course: {course.course_name}. Unit {unit.unit_number}: {unit.title}. Topic: {topic.topic_name}"
-            
-            print(f"Generating embedding for: {topic.topic_name}")
-            vector = get_embedding(chunk_text)
-            
-            if vector:
-                point_id = str(uuid.uuid4())
-                points.append(
-                    PointStruct(
-                        id=point_id,
-                        vector=vector,
-                        payload={
-                            "course_id": course.id,
-                            "unit_id": unit.id,
-                            "topic_id": topic.id,
-                            "course_name": course.course_name,
-                            "unit_title": unit.title,
-                            "topic_name": topic.topic_name,
-                            "content": chunk_text
-                        }
-                    )
+            points.append(
+                PointStruct(
+                    id=point_id,
+                    vector=vector,
+                    payload=payload
                 )
-
-        if points:
-            print(f"💾 Upserting {len(points)} chunks into Qdrant...")
-            qdrant.upsert(
-                collection_name="syllabus_chunks",
-                points=points
             )
-            print("✅ Syllabus embedding complete!")
-        else:
-            print("⚠️ No topics found to embed.")
+            
+    if points:
+        print(f"💾 Upserting {len(points)} chunks into Qdrant collection '{collection_name}'...")
+        qdrant.upsert(
+            collection_name=collection_name,
+            points=points
+        )
+        print("✅ Upsert complete!")
+    else:
+        print("⚠️ No valid chunks to upsert.")
 
-    finally:
-        db.close()
+def search_chunks(query: str, collection_name: str = "syllabus_chunks", limit: int = 3) -> str:
+    """
+    Searches Qdrant for chunks similar to the query.
+    Returns a concatenated string of the chunk contents.
+    """
+    vector = get_embedding(query)
+    if not vector:
+        return ""
+        
+    try:
+        search_result = qdrant.search(
+            collection_name=collection_name,
+            query_vector=vector,
+            limit=limit
+        )
+        
+        contexts = []
+        for hit in search_result:
+            content = hit.payload.get("content", "")
+            if content:
+                contexts.append(content)
+                
+        return "\n\n---\n\n".join(contexts)
+    except Exception as e:
+        print(f"❌ Error searching Qdrant: {e}")
+        return ""
 
 if __name__ == "__main__":
     init_qdrant_collections()
-    # Uncomment the line below to run the embedding pipeline after you have data in Postgres
-    embed_and_store_syllabus()

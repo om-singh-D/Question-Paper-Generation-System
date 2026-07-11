@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generation Lab - Academic Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#77859a",
+                        "surface-dim": "#d8dadc",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#ffdbca",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed": "#0d1c2e",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#7c839b",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#0d1c2e",
+                        "secondary-fixed-dim": "#ffb68e",
+                        "secondary-container": "#fd8a42",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#682c00",
+                        "outline": "#76777d",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#763300",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "on-surface-variant": "#45464d",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#131b2e",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed": "#d5e3fc",
+                        "on-secondary-fixed": "#331200",
+                        "secondary": "#9b4500",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "stack-lg": "32px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "caption": ["Geist", "sans-serif"],
+                        "doc-preview-lg": ["\"Source Serif 4\"", "serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "doc-preview-md": ["\"Source Serif 4\"", "serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "body-lg": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "doc-preview-lg": ["20px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "doc-preview-md": ["17px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Geist', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+        .hairline-border { border-width: 1px; border-color: #E2E8F0; }
+        .focus-ring:focus { outline: none; border-color: #0F172A; box-shadow: 0 0 0 1px #0F172A; }
+        
+        /* Sidebar Active State from JSON */
+        .style_active_navigation { color: #0F172A; font-weight: 700; border-right-width: 4px; border-right-color: #0F172A; }
+        .style_inactive_navigation { color: #475569; }
+        .style_inactive_navigation:hover { color: #0F172A; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-full flex flex-col p-stack-md w-64 z-20">
+<div class="mb-stack-lg flex flex-col gap-unit">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-on-surface uppercase tracking-tight">Academic Portal</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Faculty Assessment</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md rounded px-4 py-3 mb-stack-lg hover:bg-opacity-90 transition-opacity w-full text-left flex items-center justify-between">
+            New Assessment
+            <span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<ul class="flex flex-col gap-unit flex-grow">
+<!-- Dashboard -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm style_inactive_navigation hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<!-- Document Hub -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm style_inactive_navigation hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span class="font-label-md text-label-md">Document Hub</span>
+</a>
+</li>
+<!-- Question Bank -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm style_inactive_navigation hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">quiz</span>
+<span class="font-label-md text-label-md">Question Bank</span>
+</a>
+</li>
+<!-- Generation Lab (Active) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm bg-surface-container-low transition-colors style_active_navigation opacity-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">science</span>
+<span class="font-label-md text-label-md">Generation Lab</span>
+</a>
+</li>
+<!-- Reports -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm style_inactive_navigation hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto flex items-center gap-3 px-4 py-3 border-t border-outline-variant pt-stack-md">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Academic Portal Logo" class="w-full h-full object-cover" data-alt="A small, professional headshot portrait of an academic faculty member in their 40s. The lighting is studio-quality and even, shot against a solid light gray background to ensure UI consistency. The mood is approachable yet authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjvYjg54H1tq4TXxwWPOYDm9LUbS73kfHN8Gy3Yi8VZRudkHStof-Lpd7hjj9sXWzmPA28jbM6vD5aWLHLr-vW-bsLblMPbABdiSn0Hu0RJKng0SswJKGPjrB6RwDnUZtylCyZ5kD4BLK1IKHZ7vZgHdZpfJUOJ3jDJ8mnsdEBzQ4cWF0aLd84e0ersVvOUqDfeKA3jYGKPBcHwwAReNZvPZqv85dtOzx-eiXuTmyYBhO6zNNCgUbjTwPfjDNdLt1Hh1MjpFtKnNE"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Prof. E. Hastings</span>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-grow ml-64 flex flex-col min-h-screen relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-bright dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center w-full h-16 px-margin-desktop sticky top-0 z-10">
+<div class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span>Physics Department</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Fall 2024</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md rounded px-4 py-2 hover:opacity-90 transition-opacity ml-stack-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    Run Pipeline
+                </button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-grow p-margin-desktop grid grid-cols-12 gap-gutter max-w-container-max mx-auto w-full">
+<!-- Left Column: Toplogy & Console (8 cols) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Agent Topology Diagram -->
+<section class="bg-surface-lowest hairline-border rounded flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright rounded-t">
+<h2 class="font-headline-md text-headline-md text-primary">Multi-Agent Topology</h2>
+<span class="bg-surface-container px-2 py-1 rounded text-label-md font-label-md text-on-surface-variant border border-outline-variant">v3.2.1-stable</span>
+</div>
+<div class="p-8 bg-white relative flex items-center justify-center min-h-[300px]">
+<!-- Blueprint-style grid background -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 16px 16px;"></div>
+<!-- Architectural Diagram -->
+<div class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-12">
+<!-- Orchestrator -->
+<div class="border border-primary bg-surface-lowest px-6 py-3 rounded shadow-sm relative z-20 w-48 text-center">
+<div class="flex items-center justify-center gap-2 mb-1 text-primary">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest text-[11px]">Orchestrator</span>
+</div>
+<div class="font-mono-code text-caption text-on-surface-variant text-[10px]">main_controller_01</div>
+</div>
+<!-- Connector Lines -->
+<div class="absolute top-[60px] w-full h-[60px] z-10 flex justify-center">
+<svg height="100%" preserveaspectratio="none" width="100%">
+<path d="M 50% 0 L 50% 60" fill="none" stroke="#E2E8F0" stroke-width="1.5"></path>
+<path d="M 50% 30 L 20% 30 L 20% 60" fill="none" stroke="#E2E8F0" stroke-width="1.5"></path>
+<path d="M 50% 30 L 80% 30 L 80% 60" fill="none" stroke="#E2E8F0" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- Sub-Agents -->
+<div class="flex justify-between w-full relative z-20">
+<!-- Agent 1 -->
+<div class="border border-outline-variant bg-surface-lowest px-4 py-3 rounded w-40 text-center relative">
+<div class="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-surface-lowest border border-outline-variant rounded-full"></div>
+<div class="flex flex-col items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">find_in_page</span>
+<span class="font-label-md text-label-md text-[12px]">Extractor</span>
+</div>
+</div>
+<!-- Agent 2 -->
+<div class="border border-primary bg-surface-lowest px-4 py-3 rounded w-40 text-center relative ring-1 ring-primary ring-offset-2">
+<div class="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-primary rounded-full flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-surface-lowest rounded-full animate-pulse"></div>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]">neurology</span>
+<span class="font-label-md text-label-md text-[12px] font-bold">Generator (Active)</span>
+</div>
+</div>
+<!-- Agent 3 -->
+<div class="border border-outline-variant bg-surface-lowest px-4 py-3 rounded w-40 text-center relative opacity-60">
+<div class="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-surface-lowest border border-outline-variant rounded-full"></div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+<span class="font-label-md text-label-md text-[12px]">Validator</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Agent Console -->
+<section class="bg-[#0F172A] rounded flex flex-col overflow-hidden h-[400px]">
+<div class="px-4 py-3 border-b border-[#1E293B] flex justify-between items-center bg-[#0F172A]">
+<div class="flex items-center gap-2 text-[#94A3B8]">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<h2 class="font-mono-code text-[12px] uppercase tracking-wider">Live Agent Console</h2>
+</div>
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-[#334155]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#334155]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#334155]"></div>
+</div>
+</div>
+<div class="p-4 overflow-y-auto font-mono-code text-[13px] leading-relaxed flex-grow text-[#CBD5E1]">
+<div class="mb-2"><span class="text-[#64748B]">[10:42:01.034]</span> <span class="text-[#38BDF8]">INFO</span>   Orchestrator initialized. Session ID: 9a8b7c6d</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:01.102]</span> <span class="text-[#38BDF8]">INFO</span>   Loading context constraints from Blueprint: Physics_101_Midterm.yaml</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:02.450]</span> <span class="text-[#4ADE80]">SUCCESS</span> Extractor completed text parsing. Found 42 source concepts.</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:02.500]</span> <span class="text-[#38BDF8]">INFO</span>   Handing off to Generator node...</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:05.112]</span> <span class="text-[#FBBF24]">WARN</span>   Generator encountered ambiguity in Concept_14 (Quantum Entanglement).</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:05.115]</span> <span class="text-[#FBBF24]">RETRY</span>  Adjusting temperature to 0.2 and requesting clarification via RAG...</div>
+<div class="mb-2"><span class="text-[#64748B]">[10:42:07.890]</span> <span class="text-[#4ADE80]">SUCCESS</span> Generator resolved ambiguity. Drafted Question 1: Multiple Choice.</div>
+<div class="mb-2 flex items-center gap-2">
+<span class="text-[#64748B]">[10:42:08.001]</span> <span class="text-[#38BDF8]">INFO</span>   Generator drafting Question 2
+                            <span class="inline-flex gap-1">
+<span class="w-1 h-1 bg-[#CBD5E1] rounded-full animate-bounce"></span>
+<span class="w-1 h-1 bg-[#CBD5E1] rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+<span class="w-1 h-1 bg-[#CBD5E1] rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Config & Metrics (4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-stack-lg">
+<!-- Blueprint Configuration -->
+<section class="bg-surface-lowest hairline-border rounded flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-bright rounded-t flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-primary">Blueprint Config</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<!-- Input Group -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider text-[11px] font-bold">Target Taxonomy</label>
+<div class="relative">
+<select class="w-full appearance-none bg-white hairline-border rounded px-3 py-2 font-body-md text-body-md text-on-surface focus-ring pr-8">
+<option>Bloom's Taxonomy (Revised)</option>
+<option>Webb's Depth of Knowledge</option>
+<option>Custom Matrix</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Range Slider (Input) -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider text-[11px] font-bold">Creativity Variance (Temp)</label>
+<span class="font-mono-code text-caption text-on-surface-variant">0.4</span>
+</div>
+<input class="w-full h-1 bg-surface-container-high rounded appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 accent-primary" max="1" min="0" step="0.1" type="range" value="0.4"/>
+<div class="flex justify-between font-mono-code text-[10px] text-on-surface-variant mt-1">
+<span>Deterministic (0.0)</span>
+<span>Creative (1.0)</span>
+</div>
+</div>
+<hr class="border-outline-variant border-t"/>
+<!-- Toggles -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Strict Source Grounding</span>
+<span class="font-body-md text-[12px] text-on-surface-variant">Prevent out-of-context hallucinations.</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-primary appearance-none cursor-pointer checked:right-0 checked:border-primary transition-all duration-300 z-10" id="toggle1" name="toggle" style="right: 0;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer transition-colors duration-300 border border-primary" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Auto-Validate Drafts</span>
+<span class="font-body-md text-[12px] text-on-surface-variant">Run validator agent immediately.</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-outline-variant appearance-none cursor-pointer transition-all duration-300 z-10" id="toggle2" name="toggle" style="left: 0;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-300 border border-outline-variant" for="toggle2"></label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quality Estimation Widget -->
+<section class="bg-surface-lowest hairline-border rounded flex flex-col relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-[#D4AF37]"></div> <!-- Academic Gold accent -->
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-bright rounded-t flex justify-between items-center ml-1">
+<h2 class="font-headline-md text-headline-md text-primary">Quality Estimate</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">speed</span>
+</div>
+<div class="p-6 ml-1 flex flex-col gap-6">
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg text-primary">94<span class="text-headline-md">%</span></span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest text-[10px] mt-1">Confidence Score</span>
+</div>
+<span class="bg-surface-container-low px-2 py-1 rounded font-mono-code text-[12px] text-primary border border-outline-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-[#4ADE80] rounded-full"></span> High
+                            </span>
+</div>
+<!-- Horizontal Gauge -->
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-primary" style="width: 94%;"></div>
+<!-- Threshold Markers -->
+<div class="absolute top-0 left-[60%] w-[1px] h-full bg-surface-lowest opacity-50"></div>
+<div class="absolute top-0 left-[85%] w-[1px] h-full bg-surface-lowest opacity-50"></div>
+</div>
+<ul class="flex flex-col gap-2 font-mono-code text-[11px]">
+<li class="flex justify-between border-b border-surface-container-high pb-1">
+<span class="text-on-surface-variant">Taxonomy Alignment</span>
+<span class="text-primary font-bold">98%</span>
+</li>
+<li class="flex justify-between border-b border-surface-container-high pb-1">
+<span class="text-on-surface-variant">Source Fidelity</span>
+<span class="text-primary font-bold">100%</span>
+</li>
+<li class="flex justify-between pb-1">
+<span class="text-on-surface-variant">Readability (Flesch)</span>
+<span class="text-primary font-bold">88%</span>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+        // Inline script to handle the custom toggle logic visually
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggles = document.querySelectorAll('.toggle-checkbox');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const label = this.nextElementSibling;
+                    if(this.checked) {
+                        this.style.right = '0';
+                        this.style.left = 'auto';
+                        this.classList.remove('border-outline-variant');
+                        this.classList.add('border-primary');
+                        label.classList.remove('bg-surface-container-high', 'border-outline-variant');
+                        label.classList.add('bg-primary', 'border-primary');
+                    } else {
+                        this.style.left = '0';
+                        this.style.right = 'auto';
+                        this.classList.remove('border-primary');
+                        this.classList.add('border-outline-variant');
+                        label.classList.remove('bg-primary', 'border-primary');
+                        label.classList.add('bg-surface-container-high', 'border-outline-variant');
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>
