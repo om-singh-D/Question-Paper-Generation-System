@@ -2,7 +2,7 @@ import os
 import shutil
 from pathlib import Path
 from docling.document_converter import DocumentConverter
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from .vector_store import upsert_chunks, init_qdrant_collections
 
 def _safe_init():

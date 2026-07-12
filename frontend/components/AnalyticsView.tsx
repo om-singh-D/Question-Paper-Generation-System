@@ -5,21 +5,21 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import { Download, FileText } from 'lucide-react';
 
 export default function AnalyticsView({ data }: { data: any }) {
-  // Safe fallbacks in case the API data is malformed
-  const bloomData = data?.bloomDistribution || [
-    { name: 'Remember', value: 20 },
-    { name: 'Understand', value: 25 },
-    { name: 'Apply', value: 30 },
-    { name: 'Analyze', value: 15 },
-    { name: 'Evaluate', value: 10 }
-  ];
+  const bloomData = (data?.bloomDistribution || []).map((item: any) => ({
+    name: item.level || item.name,
+    value: item.percentage || item.value
+  }));
+  if (bloomData.length === 0) {
+    bloomData.push({ name: 'Remember', value: 20 }, { name: 'Understand', value: 25 }, { name: 'Apply', value: 30 }, { name: 'Analyze', value: 15 }, { name: 'Evaluate', value: 10 });
+  }
 
-  const coData = data?.coCoverage || [
-    { name: 'CO1', percentage: 90 },
-    { name: 'CO2', percentage: 85 },
-    { name: 'CO3', percentage: 100 },
-    { name: 'CO4', percentage: 70 }
-  ];
+  const coData = (data?.coCoverage || []).map((item: any) => ({
+    name: item.name || item.id,
+    percentage: item.progress || item.percentage
+  }));
+  if (coData.length === 0) {
+    coData.push({ name: 'CO1', percentage: 90 }, { name: 'CO2', percentage: 85 }, { name: 'CO3', percentage: 100 }, { name: 'CO4', percentage: 70 });
+  }
 
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 

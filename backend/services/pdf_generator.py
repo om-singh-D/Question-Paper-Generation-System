@@ -87,7 +87,7 @@ def generate_exam_paper(filename: str, paper_data: dict, is_faculty_copy: bool =
         story.append(Paragraph(f"<b>{section['name']}: {section['description']}</b>", section_style))
         story.append(Spacer(1, 6))
         
-        for idx, q in enumerate(section.get("questions", 1)):
+        for idx, q in enumerate(section.get("questions", [])):
             q_num = idx + 1
             
             # Layout the question text and marks side by side
@@ -109,7 +109,15 @@ def generate_exam_paper(filename: str, paper_data: dict, is_faculty_copy: bool =
                 story.append(Paragraph(meta_label, meta_style))
                 story.append(Spacer(1, 2))
                 
-                rubric_text = "↳ <b>Marking Rubric:</b> " + ", ".join([f"{r['point']} ({r['marks']}M)" for r in q.get("rubric", [])])
+                rubric_items = q.get("rubric", [])
+                # Ensure rubric is a list of dicts (LLM sometimes returns a single dict)
+                if isinstance(rubric_items, dict):
+                    rubric_items = list(rubric_items.values()) if rubric_items else []
+                rubric_parts = []
+                for r in rubric_items:
+                    if isinstance(r, dict):
+                        rubric_parts.append(f"{r.get('point', '?')} ({r.get('marks', '?')}M)")
+                rubric_text = "↳ <b>Marking Rubric:</b> " + (', '.join(rubric_parts) if rubric_parts else 'See attached scheme')
                 story.append(Paragraph(rubric_text, meta_style))
                 story.append(Spacer(1, 8))
 

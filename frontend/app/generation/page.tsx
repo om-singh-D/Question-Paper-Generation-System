@@ -26,6 +26,15 @@ export default function GenerationLabPage() {
     setConsoleLog(prev => [...prev, {time: new Date().toLocaleTimeString(), level, msg}]);
   };
 
+  const intervalRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  React.useEffect(() => {
+    // Cleanup interval on unmount to prevent orphaned polling loops
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
+
   const handleGenerate = async () => {
     setIsGenerating(true);
     addLog("INFO", "Handing off to Generator node...");
@@ -39,26 +48,38 @@ export default function GenerationLabPage() {
       });
       
       addLog("SUCCESS", result.message || "Multi-agent generation pipeline initiated.");
+      addLog("INFO", `DEBUG RESULT: ${JSON.stringify(result)}`);
 
       // Poll status
-      const intervalId = setInterval(async () => {
+      intervalRef.current = setInterval(async () => {
+        if (!result || !result.paperId) {
+          if (intervalRef.current) clearInterval(intervalRef.current);
+          setIsGenerating(false);
+          addLog("ERROR", "Invalid response from server: missing paperId.");
+          return;
+        }
+
         try {
-          const statusRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'}/paper-status/${result.paperId}`);
-          const statusData = await statusRes.json();
+          const statusData = await ExamService.getPaperStatus(result.paperId);
           addLog("INFO", `Status: ${statusData.status}`);
           
           if (statusData.status === "Complete") {
-            clearInterval(intervalId);
+            if (intervalRef.current) clearInterval(intervalRef.current);
             setIsGenerating(false);
             addLog("SUCCESS", "Generation Complete! Redirecting...");
             setTimeout(() => {
               router.push("/preview");
             }, 1000);
+          } else if (statusData.status === "Error" || statusData.status === "Unknown") {
+            if (intervalRef.current) clearInterval(intervalRef.current);
+            setIsGenerating(false);
+            addLog("ERROR", `Pipeline halted. Server returned status: ${statusData.status}`);
           }
         } catch (e) {
           console.error(e);
-          clearInterval(intervalId);
+          if (intervalRef.current) clearInterval(intervalRef.current);
           setIsGenerating(false);
+          addLog("ERROR", "Failed to check status. Check network connection.");
         }
       }, 2000);
 

@@ -13,8 +13,8 @@ interface Section {
 export default function BlueprintForm({ onGenerationComplete }: { onGenerationComplete: (data: any) => void }) {
   const [courseCode, setCourseCode] = useState('CS-401');
   const [sections, setSections] = useState<Section[]>([
-    { name: 'Section A', questionCount: 10, marksPerQuestion: 2 },
-    { name: 'Section B', questionCount: 5, marksPerQuestion: 10 }
+    { name: 'Section A', questionCount: 3, marksPerQuestion: 2 },
+    { name: 'Section B', questionCount: 2, marksPerQuestion: 10 }
   ]);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -29,15 +29,32 @@ export default function BlueprintForm({ onGenerationComplete }: { onGenerationCo
         courseCode: courseCode,
         totalMarks: sections.reduce((acc, s) => acc + (s.questionCount * s.marksPerQuestion), 0),
         taxonomy: 'Understand', // Default fallback
-        difficulty: 'Medium'    // Default fallback
+        difficulty: 'Medium',   // Default fallback
+        sections: sections
       };
 
       // Calls the FastAPI backend to trigger the LangGraph Engine
       const result = await ExamService.generatePaper(payload);
       
-      // We will pass the paperId up so the parent can poll or fetch analytics.
-      // But for now, we just pass the result to match the user's signature.
-      onGenerationComplete(result);
+      const paperId = result.paperId;
+      if (!paperId) {
+         throw new Error("Failed to get paperId from backend");
+      }
+
+      // Poll the backend until the job completes
+      let isDone = false;
+      while (!isDone) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        const statusData = await ExamService.getPaperStatus(paperId);
+        
+        if (statusData.status === 'Complete') {
+          isDone = true;
+          onGenerationComplete(statusData.result);
+        } else if (statusData.status === 'Error') {
+          isDone = true;
+          alert("Error generating paper. Check backend logs.");
+        }
+      }
     } catch (error) {
       console.error("Generation failed:", error);
     } finally {

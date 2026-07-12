@@ -1,10 +1,8 @@
 import sys
 import os
-import requests
 import uuid
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
-from sqlalchemy.orm import Session
 
 # Try importing database/models for local running vs module importing
 try:
@@ -13,9 +11,25 @@ try:
 except ImportError:
     pass
 
-# Configuration
-OLLAMA_URL = "http://localhost:11434/api/embeddings"
-EMBEDDING_MODEL = "bge-m3"
+# Use sentence-transformers for local embeddings (no Ollama dependency)
+_embedding_model = None
+
+def _get_model():
+    global _embedding_model
+    if _embedding_model is None:
+        from sentence_transformers import SentenceTransformer
+        # bge-small is fast and lightweight (384-dim), downloads automatically
+        _embedding_model = SentenceTransformer('BAAI/bge-small-en-v1.5')
+    return _embedding_model
+
+
+# Try importing database/models for local running vs module importing
+try:
+    from database import SessionLocal
+    import models
+except ImportError:
+    pass
+
 QDRANT_HOST = "localhost"
 QDRANT_PORT = 6333
 
@@ -28,26 +42,23 @@ def init_qdrant_collections():
     
     for collection in collections:
         if not qdrant.collection_exists(collection):
-            # BGE-M3 produces 1024-dimensional embeddings
+            # bge-small-en produces 384-dimensional embeddings
             qdrant.create_collection(
                 collection_name=collection,
-                vectors_config=VectorParams(size=1024, distance=Distance.COSINE),
+                vectors_config=VectorParams(size=384, distance=Distance.COSINE),
             )
             print(f"✅ Created Qdrant collection: {collection}")
         else:
             print(f"⚡ Collection '{collection}' already exists.")
 
 def get_embedding(text: str) -> list[float]:
-    """Calls local Ollama to generate embeddings using BGE-M3."""
-    payload = {
-        "model": EMBEDDING_MODEL,
-        "prompt": text
-    }
-    response = requests.post(OLLAMA_URL, json=payload)
-    if response.status_code == 200:
-        return response.json().get("embedding", [])
-    else:
-        print(f"❌ Failed to get embedding: {response.text}")
+    """Generates embeddings using local sentence-transformers (no Ollama needed)."""
+    try:
+        model = _get_model()
+        embedding = model.encode(text, normalize_embeddings=True)
+        return embedding.tolist()
+    except Exception as e:
+        print(f"❌ Failed to get embedding: {e}")
         return []
 
 def upsert_chunks(chunks: list[dict], collection_name: str = "syllabus_chunks"):
@@ -95,11 +106,12 @@ def search_chunks(query: str, collection_name: str = "syllabus_chunks", limit: i
         return ""
         
     try:
-        search_result = qdrant.search(
+        result = qdrant.query_points(
             collection_name=collection_name,
-            query_vector=vector,
+            query=vector,
             limit=limit
         )
+        search_result = result.points
         
         contexts = []
         for hit in search_result:

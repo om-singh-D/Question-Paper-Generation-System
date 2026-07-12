@@ -29,5 +29,11 @@ export const ExamService = {
   getAnalytics: async (paperId: string) => {
     const response = await fetch(`${API_BASE_URL}/analytics/${paperId}`);
     return response.json();
+  },
+
+  // 4. Poll for generation status
+  getPaperStatus: async (paperId: string) => {
+    const response = await fetch(`${API_BASE_URL}/paper-status/${paperId}`);
+    return response.json();
   }
 };
